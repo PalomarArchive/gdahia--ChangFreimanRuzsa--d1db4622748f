@@ -111,7 +111,7 @@ lemma realOfLatticeCoordinates_intVectorToReal (v : Fin (integerGeneratedRank S)
     realOfLatticeCoordinates S (intVectorToReal v) =
       intVectorToReal (ofLatticeCoordinates S v) := by
   rw [ofLatticeCoordinates, GAP.stepsHom_apply, map_sum, realOfLatticeCoordinates,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, Module.Basis.equivFun_symm_apply, map_sum]
+    LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Module.Basis.equivFun_symm_apply, map_sum]
   congr with i : 1
   rw [map_zsmul, intVectorToReal_latticeBasisIntVector, map_smul,
     Module.Basis.ofZLatticeBasis_apply, ← Int.cast_smul_eq_zsmul ℝ]
@@ -143,7 +143,7 @@ lemma realOfLatticeCoordinates_latticeCoordinates {y : Fin d → ℤ}
     rw [latticeCoordinates, dite_eq_left hy]
     exact (Module.Basis.ofZLatticeBasis_repr_apply ℝ _ (integerGeneratedLatticeBasis S)
       ⟨⟨intVectorToReal y, hy⟩, intVectorToReal_mem_standardIntegerLattice y⟩ i).symm
-  rw [realOfLatticeCoordinates, LinearMap.comp_apply, h, LinearEquiv.coe_coe,
+  rw [realOfLatticeCoordinates, LinearMap.comp_apply, h, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rfl
 

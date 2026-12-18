@@ -150,7 +150,7 @@ private lemma exists_sub_mem_smul (x : Fin n → ℝ) :
     Basis.mk hBli (by rw [Subtype.range_coe, hBspan, hK.span_latticePoints])
   have : Fintype B := FiniteDimensional.fintypeBasisIndex b
   have hcard : Fintype.card B = n := by rw [← finrank_eq_card_basis b, finrank_fin_fun]
-  choose v hv using fun i : B ↦ hBsub i.2
+  choose v hv using fun i : B ↦ hBsub i.prop
   refine ⟨∑ i, round (b.repr x i) • v i, ?_⟩
   have hx : x - intVectorToReal (∑ i, round (b.repr x i) • v i) =
       ∑ i, (b.repr x i - round (b.repr x i)) • (i : Fin n → ℝ) := by

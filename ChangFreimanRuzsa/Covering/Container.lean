@@ -269,7 +269,7 @@ private lemma two_pow_mul_le_exp_containerExponent_mul {κ x y : ℝ} {a b n : �
     rw [← Real.exp_one_pow]
     exact pow_le_pow_left₀ zero_le_two Real.exp_one_gt_two.le n
   have hκ₄ : κ ^ 4 ≤ Real.exp (4 * κ) := by
-    simpa [← Real.exp_nat_mul] using
+    simpa [← Real.exp_natCast_mul] using
       pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp κ] : κ ≤ Real.exp κ) 4
   have hx : 0 ≤ x := nonneg_of_mul_nonneg_right (hy₀.trans hy) (by positivity)
   refine (mul_le_mul (h₂ _) (hy.trans (mul_le_mul_of_nonneg_right hκ₄ hx)) hy₀

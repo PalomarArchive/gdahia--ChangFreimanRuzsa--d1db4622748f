@@ -53,7 +53,7 @@ variable {r : ℕ} {K : Set (Fin r → ℝ)}
 
 private lemma IsFullSymmetricBody.zero_mem_interior (hK : IsFullSymmetricBody K) :
     (0 : Fin r → ℝ) ∈ interior K := by
-  refine hK.convex.zero_mem_interior_of_symmetric hK.neg_mem
+  refine (hK.convex.zero_mem_interior_iff_interior_nonempty hK.neg_mem).2
     ((hK.convex.interior_nonempty_iff_affineSpan_eq_top).2 ?_)
   rw [AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty _ _ _ hK.nonempty,
     vectorSpan_eq_span_vsub_set_right ℝ hK.zero_mem, eq_top_iff, ← hK.span_latticePoints]

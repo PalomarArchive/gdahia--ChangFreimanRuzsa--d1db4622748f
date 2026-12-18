@@ -80,10 +80,10 @@ private lemma volume_image_equivFun {d : ℕ} (b : Basis (Fin d) ℝ (Fin d → 
     (K : Set (Fin d → ℝ)) :
     volume (b.equivFun '' K) = ENNReal.ofReal |((Pi.basisFun ℝ (Fin d)).det b)⁻¹| * volume K := by
   have h : LinearMap.det b.equivFun.symm.toLinearMap = (Pi.basisFun ℝ (Fin d)).det b := by
-    rw [Pi.basisFun_det_apply, ← Matrix.det_transpose, ← LinearMap.det_toLin']
+    rw [Pi.basisFun_det_apply, ← Matrix.det_transpose, ← Matrix.det_mulVecLin]
     congr 1
     ext c i
-    simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Basis.equivFun_symm_apply, mul_comm]
+    simp [Matrix.mulVec, dotProduct, Basis.equivFun_symm_apply, mul_comm]
   rw [b.equivFun.image_eq_preimage_symm, ← h]
   exact Measure.addHaar_preimage_linearMap volume (f := b.equivFun.symm.toLinearMap)
     (by rw [h]; exact ((Pi.basisFun ℝ (Fin d)).isUnit_det b).ne_zero) K

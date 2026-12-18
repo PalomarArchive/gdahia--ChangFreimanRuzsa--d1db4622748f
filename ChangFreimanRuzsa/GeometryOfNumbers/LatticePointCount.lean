@@ -117,7 +117,7 @@ lemma card_le_volume_of_forall_exists_add_mem {S : Set (Fin n → ℝ)} (hS : Me
 /-- Two elements of the integer lattice differ by an integer vector. -/
 private lemma exists_intVectorToReal_eq_sub (g g₀ : Λ) :
     ∃ v : Fin n → ℤ, intVectorToReal v = (g : Fin n → ℝ) - g₀ :=
-  exists_intVectorToReal_of_mem_standardIntegerLattice (sub_mem g.2 g₀.2)
+  exists_intVectorToReal_of_mem_standardIntegerLattice (sub_mem g.prop g₀.prop)
 
 /-- The volume of a measurable set `S` of finite volume is at most the number of integer points of
 `S - S`. Some point `x` has at least `volume S` integer translates in `S`, and the differences of

@@ -13,13 +13,13 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "APAP"
 git = "https://github.com/YaelDillies/apap.git"
-rev = "fb5cb9c4f594cbeeb160c715618d13640984c521"
+rev = "ca703d2781333f2896032807a09c42fd6d792430"
 
 # Source of Minkowski's second theorem.
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti.git"
-rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
 
 # Source of the affine dimension of a finite set, of Ruzsa's lower bound for sumsets and of the
 # Freiman dimension.
@@ -33,7 +33,7 @@ rev = "24fcd0e57388a656c971fb54d47881123bc35128"
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
 
 # The proof development; `Solution.lean` imports it.
 [[lean_lib]]
